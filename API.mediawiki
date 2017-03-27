@@ -54,7 +54,7 @@ La segona crida ens permet accedir a les dades per barris però en un format JSO
 {| class="wikitable"
 !colspan="3"|Request
 |-
-!colspan="3"|GET /api/idbarri/{id_barri}
+!colspan="3"|GET /api/barris
 |-
 !Param
 !Values
@@ -69,7 +69,7 @@ Aquesta response retorna les dades en format '''JSON''', però podria tenir altr
 {| class="wikitable"
 !colspan="3"|Response : JSON
 |-
-!colspan="3"|GET /api/idbarri/{id_barri}
+!colspan="3"|GET /api/barris
 |-
 !Param
 !Values

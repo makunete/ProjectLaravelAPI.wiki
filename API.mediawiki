@@ -47,59 +47,7 @@ Per exemple, per buscar les dades del barri de la Barceloneta, podriem cercar pe
 
 ----
 
-
-
-La segona crida ens permet accedir a les dades per barris però en un format JSON diferent:
-
-{| class="wikitable"
-!colspan="3"|Request
-|-
-!colspan="3"|GET /api/barris
-|-
-!Param
-!Values
-!Description
-|-
-| cadena_de_cerca
-| string
-| Cadena de caràcters per la que buscar en els noms dels barris.
-|}
-
-Aquesta response retorna les dades en format '''JSON''', però podria tenir altres formats (XML, plain text):
-{| class="wikitable"
-!colspan="3"|Response : JSON
-|-
-!colspan="3"|GET /api/barris
-|-
-!Param
-!Values
-!Description
-|-
-| status
-| "OK" / "ERROR"
-| Estat intern de la consulta/acció
-|-
-| barri
-| string
-| Nom del barri
-|-
-| barri_id
-| integer
-| ID del barri consultat
-|-
-| districte
-| integer
-| ID del districte del barri consultat
-|-
-| preus
-| Array JSON [ ]
-| Registres de dades { "any":int, "semestre": int, "preu": float }
-|-
-| missatge
-| string
-| Detalls sobre el possible error en la consulta
-|}
-La tercera crida ens permet accedir a les dades per barris però filtrant per any en un format JSON diferent:
+La segona crida ens permet accedir a les dades per barris però filtrant per any en un format JSON diferent:
 
 {| class="wikitable"
 !colspan="3"|Request

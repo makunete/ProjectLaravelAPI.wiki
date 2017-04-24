@@ -99,3 +99,49 @@ Aquesta response retorna les dades en format '''JSON''', però podria tenir altr
 | string
 | Detalls sobre el possible error en la consulta
 |}
+La tercera crida ens permet accedir a les dades per barris però filtrant per any en un format JSON diferent:
+
+{| class="wikitable"
+!colspan="3"|Request
+|-
+!colspan="3"|GET /api/barri/any/{cadena_de_cerca}
+|-
+!Param
+!Values
+!Description
+|-
+| cadena_de_cerca
+| string
+| Cadena de caràcters per la que buscar en els anys.
+|}
+
+Aquesta response retorna les dades en format '''JSON''', però podria tenir altres formats (XML, plain text):
+{| class="wikitable"
+!colspan="3"|Response : JSON
+|-
+!colspan="3"|GET /api/barri/any/{cadena_de_cerca}
+|-
+!Param
+!Values
+!Description
+|-
+| status
+| "OK" / "ERROR"
+| Estat intern de la consulta/acció
+|-
+| dte
+| string
+| Districte
+|-
+| barris
+| string
+| Nom del barri
+|-
+| quantitat
+| integer
+| Quantitat de pensions que s'han fet en aquest any
+|-
+|}
+Per exemple, per buscar les dades dels barris en l'any 2011, podriem cercar pel string "2011":
+ $ curl localhost:8000/api/barri/any/2011
+ [{"dte":1,"barris":"1. el Raval","quantitat":748},{"dte":1,"barris":"2. el Barri Gotic","quantitat":186},{"dte":1,"barris":"3. la Barceloneta","quantitat":169},{"dte":1,"barris":"4. Sant Pere, Santa Caterina i la Ribera","quantitat":202},{"dte":2,"barris":"5. el Fort Pienc","quantitat":59},{"dte":2,"barris":"6. la Sagrada Familia","quantitat":193},{"dte":2,"barris":"7. la Dreta de l'Eixample","quantitat":182},{"dte":2,"barris":"8. l'Antiga Esquerra de l'Eixample","quantitat":109},{"dte":2,"barris":"9. la Nova Esquerra de l'Eixample","quantitat":161},{"dte":2,"barris":"10. Sant Antoni","quantitat":167},{"dte":3,"barris":"11. el Poble Sec - Parc Montjuic","quantitat":305},{"dte":3,"barris":"12. la Marina del Prat Vermell - Zona Franca","quantitat":20},{"dte":3,"barris":"13. la Marina de Port","quantitat":194},{"dte":3,"barris":"14. la Font de la Guatlla","quantitat":141},{"dte":3,"barris":"15. Hostafrancs","quantitat":144},{"dte":3,"barris":"16. la Bordeta","quantitat":73},{"dte":3,"barris":"17. Sants - Badal","quantitat":87},{"dte":3,"barris":"18. Sants","quantitat":202},{"dte":4,"barris":"19. les Corts","quantitat":113},{"dte":4,"barris":"20. la Maternitat i Sant Ramon","quantitat":46},{"dte":4,"barris":"21. Pedralbes","quantitat":29},{"dte":5,"barris":"22. Vallvidrera, el Tibidabo i les Planes","quantitat":12},{"dte":5,"barris":"23. Sarria","quantitat":48},{"dte":5,"barris":"24. les Tres Torres","quantitat":9},{"dte":5,"barris":"25. Sant Gervasi - la Bonanova","quantitat":54},{"dte":5,"barris":"26. Sant Gervasi - Galvany","quantitat":65},{"dte":5,"barris":"27. el Putxet i el Farre","quantitat":58},{"dte":6,"barris":"28. Vallcarca i els Penitents","quantitat":46},{"dte":6,"barris":"29. el Coll","quantitat":35},{"dte":6,"barris":"30. la Salut","quantitat":31},{"dte":6,"barris":"31. la Vila de Gracia","quantitat":232},{"dte":6,"barris":"32. el Camp d'en Grassot i Gracia Nova","quantitat":208},{"dte":7,"barris":"33. el Baix Guinardo","quantitat":68},{"dte":7,"barris":"34. Can Baro","quantitat":57},{"dte":7,"barris":"35. el Guinardo","quantitat":120},{"dte":7,"barris":"36. la Font d'en Fargues","quantitat":31},{"dte":7,"barris":"37. el Carmel","quantitat":207},{"dte":7,"barris":"38. la Teixonera","quantitat":58},{"dte":7,"barris":"39. Sant Genis dels Agudells","quantitat":35},{"dte":7,"barris":"40. Montbau","quantitat":34},{"dte":7,"barris":"41. la Vall d'Hebron","quantitat":22},{"dte":7,"barris":"42. la Clota","quantitat":4},{"dte":7,"barris":"43. Horta","quantitat":121},{"dte":8,"barris":"44. Vilapicina i la Torre Llobeta","quantitat":86},{"dte":8,"barris":"45. Porta","quantitat":138},{"dte":8,"barris":"46. el Turo de la Peira","quantitat":75},{"dte":8,"barris":"47. Can Peguera","quantitat":65},{"dte":8,"barris":"48. la Guineueta","quantitat":75},{"dte":8,"barris":"49. Canyelles","quantitat":51},{"dte":8,"barris":"50. les Roquetes","quantitat":153},{"dte":8,"barris":"51. Verdun","quantitat":91},{"dte":8,"barris":"52. la Prosperitat","quantitat":117},{"dte":8,"barris":"53. la Trinitat Nova","quantitat":94},{"dte":8,"barris":"54. Torre Baro","quantitat":50},{"dte":8,"barris":"55. Ciutat Meridiana","quantitat":71},{"dte":8,"barris":"56. Vallbona","quantitat":25},{"dte":9,"barris":"57. la Trinitat Vella","quantitat":85},{"dte":9,"barris":"58. Baro de Viver","quantitat":46},{"dte":9,"barris":"59. el Bon Pastor","quantitat":102},{"dte":9,"barris":"60. Sant Andreu","quantitat":145},{"dte":9,"barris":"61. la Sagrera","quantitat":87},{"dte":9,"barris":"62. el Congres i els Indians","quantitat":63},{"dte":9,"barris":"63. Navas","quantitat":61},{"dte":10,"barris":"64. el Camp de l'Arpa del Clot","quantitat":197},{"dte":10,"barris":"65. el Clot","quantitat":85},{"dte":10,"barris":"66. el Parc i la Llacuna del Poblenou","quantitat":110},{"dte":10,"barris":"67. la Vila Olimpica del Poblenou","quantitat":9},{"dte":10,"barris":"68. el Poblenou","quantitat":139},{"dte":10,"barris":"69. Diagonal Mar i el Front Maritim del Poblenou","quantitat":38},{"dte":10,"barris":"70. el Besos i el Maresme","quantitat":188},{"dte":10,"barris":"71. Provencals del Poblenou","quantitat":47},{"dte":10,"barris":"72. Sant Marti de Provencals","quantitat":120},{"dte":10,"barris":"73. la Verneda i la Pau","quantitat":154}]
